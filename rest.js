@@ -32,9 +32,7 @@
     '平板支撑':'0:45'
   };
 
-  var orig = renderDays;
-  renderDays = function(){
-    orig.apply(null, arguments);
+  function decorate(){
     var nodes = document.querySelectorAll('details.ex');
     for(var i=0;i<nodes.length;i++){
       var el = nodes[i];
@@ -51,5 +49,13 @@
       b.style.cssText = 'font-weight:600;color:#c97400;margin-left:1px';
       sEl.appendChild(b);
     }
+  }
+
+  var orig = renderDays;
+  renderDays = function(){
+    orig.apply(null, arguments);
+    decorate();
   };
+
+  decorate();
 })();
