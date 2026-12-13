@@ -44,59 +44,24 @@
     <div class="edit-hint">排序模式：点每天标题右侧的 ▲▼ 调整天顺序，点动作右侧的 ▲▼ 调整动作顺序。</div>
   </div>
 
-  <details class="stats" id="stats">
-    <summary>
-      <span class="stats-t">数据统计</span>
-      <span class="stats-tip" id="statsTip">累计 0 次训练</span>
-    </summary>
-    <div class="stats-body" id="statsBody"></div>
-  </details>
+  <div class="overview">
+    <div class="ov"><span class="k">力量</span><span class="v">4<em>天/周</em></span></div>
+    <div class="ov"><span class="k">有氧</span><span class="v">55<em>min/周</em></span></div>
+    <div class="ov"><span class="k">训练日</span><span class="v">2100<em>kcal</em></span></div>
+    <div class="ov"><span class="k">休息日</span><span class="v">1950<em>kcal</em></span></div>
+  </div>
 
-  <details class="stats" id="dataPanel">
-    <summary>
-      <span class="stats-t">数据备份</span>
-      <span class="stats-tip">导出 / 导入 / 云端</span>
-    </summary>
-    <div class="stats-body">
-      <div class="rowbtn" style="margin-bottom:14px">
-        <button id="exportBtn">导出备份文件</button>
-        <button id="importBtn">从文件恢复</button>
-      </div>
-      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
-
-      <div class="field">
-        <label>GitHub Token（只需勾选 gist 权限）</label>
-        <input type="password" id="gistToken" placeholder="ghp_...　留空则不使用云备份" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>Gist ID（首次留空，自动创建）</label>
-        <input type="text" id="gistId" placeholder="自动填入" autocomplete="off">
-      </div>
-      <div class="rowbtn">
-        <button class="primary" id="gistSave">保存并立即备份</button>
-        <button id="gistPull">从云端恢复</button>
-      </div>
-      <div class="status" id="gistStatus"></div>
-      <div class="warn">Token 只存在这台手机的浏览器里，不会发给任何人。建议只授予 gist 权限并设置有效期，手机丢失时到 GitHub 立即撤销。</div>
+  <details class="fold" id="tips">
+    <summary><span>训练前必读 · 进阶规则</span><span class="chev"></span></summary>
+    <div class="fold-body">
+      <ul>
+        <li>吃完早餐后休息 1–1.5 小时再进健身房，早餐避开油炸和高脂。</li>
+        <li>热身 5–10 分钟：快走或椭圆机 + 空杆／轻重量 2 组。</li>
+        <li>每组留 1–2 次余力，复合动作组间休息 2–3 分钟，孤立动作 60–90 秒。</li>
+        <li>所有组都能做满次数上限且还有余力，下次加重：上肢 +2.5kg，下肢 +5kg。</li>
+      </ul>
     </div>
   </details>
-
-  <div class="overview">
-    <div class="ov"><span class="k">力量训练</span><span class="v">4 天<em>/周</em></span></div>
-    <div class="ov"><span class="k">有氧</span><span class="v">55 min<em>/周</em></span></div>
-    <div class="ov"><span class="k">训练日摄入</span><span class="v">2100<em>kcal</em></span></div>
-    <div class="ov"><span class="k">休息日摄入</span><span class="v">1950<em>kcal</em></span></div>
-  </div>
-
-  <div class="tipbox">
-    <b>训练前必读</b>
-    <ul>
-      <li>吃完早餐后休息 1–1.5 小时再进健身房，早餐避开油炸和高脂。</li>
-      <li>热身 5–10 分钟：快走或椭圆机 + 空杆／轻重量 2 组。</li>
-      <li>每组留 1–2 次余力，复合动作组间休息 2–3 分钟，孤立动作 60–90 秒。</li>
-      <li>所有组都能做满次数上限且还有余力，下次加重：上肢 +2.5kg，下肢 +5kg。</li>
-    </ul>
-  </div>
 </main>
 
 <div id="days"></div>
@@ -143,6 +108,39 @@
   </div>
 </section>
 
+<section class="more" style="padding:0 12px">
+  <details class="fold" id="stats">
+    <summary><span>数据统计</span><span class="chev"></span></summary>
+    <div class="fold-body" id="statsBody"></div>
+  </details>
+
+  <details class="fold" id="dataPanel">
+    <summary><span>数据备份与同步</span><span class="chev"></span></summary>
+    <div class="fold-body">
+      <div class="rowbtn" style="margin-bottom:14px">
+        <button id="exportBtn">导出备份文件</button>
+        <button id="importBtn">从文件恢复</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+
+      <div class="field">
+        <label>GitHub Token（只需勾选 gist 权限）</label>
+        <input type="password" id="gistToken" placeholder="ghp_...　留空则不使用云备份" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Gist ID（首次留空，自动创建）</label>
+        <input type="text" id="gistId" placeholder="自动填入" autocomplete="off">
+      </div>
+      <div class="rowbtn">
+        <button class="primary" id="gistSave">保存并立即备份</button>
+        <button id="gistPull">从云端恢复</button>
+      </div>
+      <div class="status" id="gistStatus"></div>
+      <div class="warn">Token 只存在这台手机的浏览器里，不会发给任何人。建议只授予 gist 权限并设置有效期。</div>
+    </div>
+  </details>
+</section>
+
 <footer>
   打卡按日期记录 · 重量与次数自动保存 · 数据仅存本机<br>
   动作示范视频来自抖音公开内容，仅供学习参考，量力而行
@@ -155,6 +153,22 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+
+/* 顶部导航跟随滚动高亮当前段落 */
+(function(){
+  function sync(){
+    var btns = [].slice.call(document.querySelectorAll('#tabs button'));
+    var cur = null;
+    btns.forEach(function(b){
+      var el = document.getElementById(b.dataset.target);
+      if(el && el.getBoundingClientRect().top <= 96) cur = b;
+    });
+    btns.forEach(function(b){ b.classList.toggle('active', b === cur); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  document.addEventListener('click', function(){ setTimeout(sync, 60); }, true);
+  setInterval(sync, 900);
+})();
 </script>
 </body>
 </html>
