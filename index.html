@@ -3,29 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#0e1013">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="健身计划">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>健身周计划 · 上肢优先增肌版</title>
+<title>健身计划</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="hero">
-  <h1>一周训练 · 上肢优先 · 增肌减脂</h1>
-  <p>4 天力量 + 3 天恢复 · 胸部为重点 · 每天 9:00–10:00 训练</p>
-  <div class="chips">
-    <span class="chip">体重<b>80kg</b></span>
-    <span class="chip">身高<b>170cm</b></span>
-    <span class="chip">热量<b>2100 kcal</b></span>
-    <span class="chip">蛋白<b>160g</b></span>
-  </div>
+  <h1>健身计划</h1>
+  <p>4 天力量 · 3 天恢复 · 每天 9:00–10:00</p>
+  <p class="meta-line">80kg · 170cm · 2100 kcal · 蛋白 160g</p>
 </div>
 
 <nav class="tabs" id="tabs"></nav>
@@ -46,7 +41,7 @@
       <button id="editBtn">调整顺序</button>
       <button id="clearDayBtn">清空当日</button>
     </div>
-    <div class="edit-hint">排序模式：点每天标题右侧的 <b>▲▼</b> 调整天顺序，点动作右侧的 <b>▲▼</b> 调整动作顺序。</div>
+    <div class="edit-hint">排序模式：点每天标题右侧的 ▲▼ 调整天顺序，点动作右侧的 ▲▼ 调整动作顺序。</div>
   </div>
 
   <details class="stats" id="stats">
@@ -59,11 +54,11 @@
 
   <details class="stats" id="dataPanel">
     <summary>
-      <span class="stats-t" style="--x:0">数据备份</span>
+      <span class="stats-t">数据备份</span>
       <span class="stats-tip">导出 / 导入 / 云端</span>
     </summary>
     <div class="stats-body">
-      <div class="rowbtn" style="margin-bottom:10px">
+      <div class="rowbtn" style="margin-bottom:14px">
         <button id="exportBtn">导出备份文件</button>
         <button id="importBtn">从文件恢复</button>
       </div>
@@ -71,7 +66,7 @@
 
       <div class="field">
         <label>GitHub Token（只需勾选 gist 权限）</label>
-        <input type="password" id="gistToken" placeholder="ghp_... 留空则不使用云备份" autocomplete="off">
+        <input type="password" id="gistToken" placeholder="ghp_...　留空则不使用云备份" autocomplete="off">
       </div>
       <div class="field">
         <label>Gist ID（首次留空，自动创建）</label>
@@ -96,7 +91,7 @@
   <div class="tipbox">
     <b>训练前必读</b>
     <ul>
-      <li>吃完早餐后休息 <b>1–1.5 小时</b>再进健身房，早餐避开油炸和高脂。</li>
+      <li>吃完早餐后休息 1–1.5 小时再进健身房，早餐避开油炸和高脂。</li>
       <li>热身 5–10 分钟：快走或椭圆机 + 空杆／轻重量 2 组。</li>
       <li>每组留 1–2 次余力，复合动作组间休息 2–3 分钟，孤立动作 60–90 秒。</li>
       <li>所有组都能做满次数上限且还有余力，下次加重：上肢 +2.5kg，下肢 +5kg。</li>
