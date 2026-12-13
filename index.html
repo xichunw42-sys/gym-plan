@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1015">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="健身计划">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>健身周计划 · 上肢优先增肌版</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+  <h1>一周训练 · 上肢优先 · 增肌减脂</h1>
+  <p>4 天力量 + 3 天恢复 · 胸部为重点 · 每天 9:00–10:00 训练</p>
+  <div class="chips">
+    <span class="chip">体重<b>80kg</b></span>
+    <span class="chip">身高<b>170cm</b></span>
+    <span class="chip">热量<b>2100 kcal</b></span>
+    <span class="chip">蛋白<b>160g</b></span>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+  <div class="card">
+    <div class="card-h">
+      <span class="t">今日完成</span>
+      <span class="v" id="todayNum">0</span>
+    </div>
+    <div class="datebar">
+      <input type="date" id="dateInput">
+      <button id="todayBtn">回到今天</button>
+    </div>
+    <div class="bar"><i id="weekBar"></i></div>
+    <div class="prog-days" id="pdays"></div>
+    <div class="actions">
+      <button id="editBtn">调整顺序</button>
+      <button id="clearDayBtn">清空当日</button>
+    </div>
+    <div class="edit-hint">排序模式：点每天标题右侧的 <b>▲▼</b> 调整天顺序，点动作右侧的 <b>▲▼</b> 调整动作顺序。</div>
+  </div>
+
+  <details class="stats" id="stats">
+    <summary>
+      <span class="stats-t">数据统计</span>
+      <span class="stats-tip" id="statsTip">累计 0 次训练</span>
+    </summary>
+    <div class="stats-body" id="statsBody"></div>
+  </details>
+
+  <details class="stats" id="dataPanel">
+    <summary>
+      <span class="stats-t" style="--x:0">数据备份</span>
+      <span class="stats-tip">导出 / 导入 / 云端</span>
+    </summary>
+    <div class="stats-body">
+      <div class="rowbtn" style="margin-bottom:10px">
+        <button id="exportBtn">导出备份文件</button>
+        <button id="importBtn">从文件恢复</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+
+      <div class="field">
+        <label>GitHub Token（只需勾选 gist 权限）</label>
+        <input type="password" id="gistToken" placeholder="ghp_... 留空则不使用云备份" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Gist ID（首次留空，自动创建）</label>
+        <input type="text" id="gistId" placeholder="自动填入" autocomplete="off">
+      </div>
+      <div class="rowbtn">
+        <button class="primary" id="gistSave">保存并立即备份</button>
+        <button id="gistPull">从云端恢复</button>
+      </div>
+      <div class="status" id="gistStatus"></div>
+      <div class="warn">Token 只存在这台手机的浏览器里，不会发给任何人。建议只授予 gist 权限并设置有效期，手机丢失时到 GitHub 立即撤销。</div>
+    </div>
+  </details>
+
+  <div class="overview">
+    <div class="ov"><span class="k">力量训练</span><span class="v">4 天<em>/周</em></span></div>
+    <div class="ov"><span class="k">有氧</span><span class="v">55 min<em>/周</em></span></div>
+    <div class="ov"><span class="k">训练日摄入</span><span class="v">2100<em>kcal</em></span></div>
+    <div class="ov"><span class="k">休息日摄入</span><span class="v">1950<em>kcal</em></span></div>
+  </div>
+
+  <div class="tipbox">
+    <b>训练前必读</b>
+    <ul>
+      <li>吃完早餐后休息 <b>1–1.5 小时</b>再进健身房，早餐避开油炸和高脂。</li>
+      <li>热身 5–10 分钟：快走或椭圆机 + 空杆／轻重量 2 组。</li>
+      <li>每组留 1–2 次余力，复合动作组间休息 2–3 分钟，孤立动作 60–90 秒。</li>
+      <li>所有组都能做满次数上限且还有余力，下次加重：上肢 +2.5kg，下肢 +5kg。</li>
+    </ul>
+  </div>
+</main>
+
+<div id="days"></div>
+
+<section class="day" id="diet" style="padding:0 12px">
+  <div class="day-head">
+    <div class="t"><h2>饮食安排</h2><span class="no">9–10 点训练版</span></div>
+    <span class="meta">蛋白 160g／天</span>
+  </div>
+  <p class="note">训练放在早餐后，所以早餐就是你的「练前一餐」，练完立刻补蛋白，午餐正常吃饱。香蕉留到训练前后吃，别在早餐里吃掉。</p>
+
+  <div class="meal">
+    <div class="mt"><span class="time">07:20</span><span class="kcal">约 550 kcal</span></div>
+    <p><b>早餐（练前餐）</b>　燕麦 40g（干重）+ 2 个鸡蛋 + 250ml 牛奶 + 一小份水果<br><span class="sub">蛋白约 30g。碳水别太多也别空腹，吃七分饱。</span></p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">09:00–10:15</span><span class="kcal">训练</span></div>
+    <p><b>训练中</b>　只喝水，训练超过 60 分钟可吃半根香蕉。别喝含糖饮料。</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">10:30</span><span class="kcal">约 260 kcal</span></div>
+    <p><b>练后补充</b>　乳清蛋白 1 勺 + 香蕉 1 根<br><span class="sub">蛋白 25g。回家路上喝掉，别拖到中午。</span></p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">12:30</span><span class="kcal">约 620 kcal</span></div>
+    <p><b>午餐</b>　鸡胸或瘦牛肉 150g + 米饭一碗 + 蔬菜一大盘</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">16:30</span><span class="kcal">约 180 kcal</span></div>
+    <p><b>加餐</b>　希腊酸奶 200g 或 2 个鸡蛋</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">19:00</span><span class="kcal">约 490 kcal</span></div>
+    <p><b>晚餐</b>　鱼／虾／豆腐 150g + 半碗主食 + 蔬菜<br><span class="sub">休息日主食再减半，全天碳水降到 190g，蛋白不减。</span></p>
+  </div>
+
+  <div class="tipbox" style="margin-top:12px">
+    <b>减脂期的三个红线</b>
+    <ul>
+      <li>蛋白不到 160g，掉的会是肌肉，不是脂肪。</li>
+      <li>不要因为「今天练了」就加餐，训练只消耗 250–350 kcal。</li>
+      <li>体重周均降 0.4–0.6kg 才是对的节奏；掉太快或卧推变沉，先加 150 kcal 碳水。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  打卡按日期记录 · 重量与次数自动保存 · 数据仅存本机<br>
+  动作示范视频来自抖音公开内容，仅供学习参考，量力而行
+</footer>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
