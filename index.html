@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-title" content="健身计划">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>健身计划</title>
-<link rel="manifest" href="manifest.webmanifest?v=17">
+<link rel="manifest" href="manifest.webmanifest?v=18">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -109,22 +109,22 @@
         <button id="gistPull">云端恢复</button>
       </div>
       <div class="status" id="gistStatus"></div>
-      <div style="font-size:10px;color:#c7c7cc;text-align:center;margin-top:10px">页面版本 v17</div>
+      <div style="font-size:10px;color:#c7c7cc;text-align:center;margin-top:10px">页面版本 v18</div>
     </div>
   </details>
 </section>
 
-<script src="app.js?v=17"></script>
-<script src="slots.js?v=17"></script>
-<script src="db.js?v=17"></script>
+<script src="app.js?v=18"></script>
+<script src="slots.js?v=18"></script>
+<script src="db.js?v=18"></script>
 <script>
 
 /* 组间休息标注（内联，避免额外请求） */
 (function(){
   var REST = {
-    '哑铃卧推':'2:00','哑铃高脚杯深蹲':'2:00','哑铃罗马尼亚硬拉':'2:00','上斜哑铃卧推':'2:00','引体向上（可辅助）':'2:00',
+    '哑铃卧推':'2:00','哑铃高脚杯深蹲':'2:00','哑铃罗马尼亚硬拉':'2:00','上斜哑铃卧推':'2:00','引体向上（可辅助）':'2:00','哑铃俯身划船':'2:00',
     '坐姿哑铃推举':'1:30','双杠臂屈伸 / 器械推胸':'1:30','器械推胸':'1:30','腿举':'1:30','高位下拉':'1:30','坐姿绳索划船':'1:30','单臂哑铃划船':'1:30',
-    '绳索夹胸':'1:00','哑铃侧平举':'1:00','面拉':'1:00','哑铃弯举':'1:00','绳索下压':'1:00','坐姿腿弯举':'1:00','山羊挺身':'1:00','站姿提踵':'1:00','健腹轮':'1:00',
+    '绳索夹胸':'1:00','绳索直臂下压':'1:00','哑铃侧平举':'1:00','面拉':'1:00','哑铃弯举':'1:00','绳索下压':'1:00','坐姿腿弯举':'1:00','山羊挺身':'1:00','站姿提踵':'1:00','健腹轮':'1:00',
     '负重卷腹':'0:45','绳索卷腹':'0:45','悬垂举腿':'0:45','Pallof 抗旋转推':'0:45','平板支撑':'0:45'
   };
   function decorate(){
@@ -147,6 +147,48 @@
   var orig = renderDays;
   renderDays = function(){ orig.apply(null, arguments); decorate(); };
   decorate();
+})();
+
+/* 背日加强：新增哑铃俯身划船、绳索直臂下压 */
+(function(){
+  var d = (typeof DAY_MAP !== 'undefined') && DAY_MAP['fri'];
+  if(!d) return;
+  var INS = [
+    { after:'引体向上（可辅助）', ex:{
+      n:'哑铃俯身划船', s:'4 组 × 8–10 次',
+      v:'https://www.iesdouyin.com/share/video/7682379407205752945',
+      t:[
+        '双脚与肩同宽、膝微屈，<b>屈髋把上身俯到接近水平</b>，背全程打直，别弓腰也别撅屁股。',
+        '两只哑铃垂在肩的正下方，肘贴着身体往肚脐方向拉。',
+        '顶端肩胛骨往中间夹一下，停半秒再放。',
+        '下放 2 秒，别用身体起伏甩上去；腰开始酸就是重量大了。'
+      ]}},
+    { after:'单臂哑铃划船', ex:{
+      n:'绳索直臂下压', s:'3 组 × 12–15 次',
+      v:'https://www.iesdouyin.com/share/video/7710630968876371210',
+      t:[
+        '滑轮调到<b>最高位</b>，双手握横杆或绳，肘微屈后保持这个角度不变。',
+        '站离器械一步，上身略前倾，<b>把胸腔挺起来</b>，别含胸。',
+        '靠背阔把杆往大腿两侧压，手臂只是挂钩，别做成三头下压。',
+        '底端停 1 秒再慢放回；重量轻、次数多，这个动作是用来找背部发力感的。'
+      ]}}
+  ];
+  INS.forEach(function(it){
+    var key = 'fri|' + it.ex.n;
+    if(d.exercises.some(function(e){ return e.n === it.ex.n; })) return;
+    var at = -1;
+    d.exercises.forEach(function(e, i){ if(e.n === it.after) at = i; });
+    var nu = {};
+    Object.keys(it.ex).forEach(function(k){ nu[k] = it.ex[k]; });
+    nu.key = key;
+    d.exercises.splice(at < 0 ? d.exercises.length : at + 1, 0, nu);
+    var o = state.exOrder['fri'] || [];
+    var oi = o.indexOf('fri|' + it.after);
+    o.splice(oi < 0 ? o.length : oi + 1, 0, key);
+    state.exOrder['fri'] = o;
+  });
+  d.duration = '约 85 分钟';
+  renderAll();
 })();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){
