@@ -1,1 +1,176 @@
-__INDEX__
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="健身计划">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>健身计划</title>
+<link rel="manifest" href="manifest.webmanifest?v=19">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+
+<header class="hero">
+  <h1>健身计划</h1>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+  <div class="card">
+    <div class="card-h">
+      <span class="t">今日完成</span>
+      <span class="v" id="todayNum">0</span>
+    </div>
+    <div class="datebar">
+      <input type="date" id="dateInput">
+      <button id="todayBtn">回到今天</button>
+    </div>
+    <div class="bar"><i id="weekBar"></i></div>
+    <div class="prog-days" id="pdays"></div>
+    <div class="actions">
+      <button id="editBtn">调整顺序</button>
+      <button id="clearDayBtn">清空当日</button>
+    </div>
+    <div class="edit-hint">点天标题右侧 ▲▼ 调天，点动作右侧 ▲▼ 调动作。</div>
+  </div>
+
+  <div class="overview">
+    <div class="ov"><span class="k">力量</span><span class="v">4<em>天/周</em></span></div>
+    <div class="ov"><span class="k">有氧</span><span class="v">55<em>min/周</em></span></div>
+    <div class="ov"><span class="k">训练日</span><span class="v">2100<em>kcal</em></span></div>
+    <div class="ov"><span class="k">休息日</span><span class="v">1950<em>kcal</em></span></div>
+  </div>
+</main>
+
+<div id="days"></div>
+
+<section class="day" id="diet" style="padding:0 12px">
+  <div class="day-head">
+    <div class="t"><h2>饮食</h2></div>
+    <span class="meta">蛋白 130g／天 · 低嘌呤</span>
+  </div>
+
+  <div class="meal">
+    <div class="mt"><span class="time">07:20</span><span class="kcal">550 kcal</span></div>
+    <p>燕麦 40g（干重）+ 鸡蛋 2 个 + 牛奶 300ml + 水果一小份</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">10:30</span><span class="kcal">280 kcal</span></div>
+    <p>鸡蛋 2 个 + 牛奶 250ml + 香蕉 1 根</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">12:30</span><span class="kcal">620 kcal</span></div>
+    <p>鸡胸或瘦牛肉 150g + 米饭一碗 + 蔬菜一大盘</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">16:30</span><span class="kcal">200 kcal</span></div>
+    <p>希腊酸奶 200g + 蓝莓</p>
+  </div>
+  <div class="meal">
+    <div class="mt"><span class="time">19:00</span><span class="kcal">450 kcal</span></div>
+    <p>豆腐 200g + 鸡蛋 1 个 + 半碗主食 + 蔬菜</p>
+  </div>
+
+  <div class="cardio">水 <b>2.5–3L</b>／天 ・ 不喝酒、不喝肉汤火锅汤 ・ 不喝含糖饮料 ・ 鱼每周 2 次，只选鲈鱼／鳕鱼 ・ 蛋白不够就补 300ml 牛奶</div>
+</section>
+
+<section class="more" style="padding:0 12px">
+  <details class="fold" id="stats">
+    <summary><span>数据统计</span><span id="statsTip">累计 0 次训练</span><span class="chev" style="margin-left:8px"></span></summary>
+    <div class="fold-body" id="statsBody"></div>
+  </details>
+
+  <details class="fold" id="dataPanel">
+    <summary><span>数据备份</span><span class="chev"></span></summary>
+    <div class="fold-body">
+      <div class="rowbtn" style="margin-bottom:14px">
+        <button id="exportBtn">导出文件</button>
+        <button id="importBtn">导入文件</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+
+      <div class="field">
+        <label>GitHub Token（仅 gist 权限）</label>
+        <input type="password" id="gistToken" placeholder="留空则不使用云备份" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Gist ID</label>
+        <input type="text" id="gistId" placeholder="首次留空，自动创建" autocomplete="off">
+      </div>
+      <div class="rowbtn">
+        <button class="primary" id="gistSave">备份</button>
+        <button id="gistPull">云端恢复</button>
+      </div>
+      <div class="status" id="gistStatus"></div>
+      <div style="font-size:10px;color:#c7c7cc;text-align:center;margin-top:10px">页面版本 v19</div>
+    </div>
+  </details>
+</section>
+
+<script src="plan19.js?v=19"></script>
+<script src="app.js?v=19"></script>
+<script src="cloud.js?v=19"></script>
+<script src="slots.js?v=19"></script>
+<script>
+
+/* 组间休息标注（内联，避免额外请求） */
+(function(){
+  var REST = {
+    '哑铃卧推':'2:00','上斜哑铃卧推':'2:00','哑铃高脚杯深蹲':'2:00','哑铃罗马尼亚硬拉':'2:00','引体向上（可辅助）':'2:00','哑铃俯身划船':'2:00',
+    '器械推胸':'1:30','腿举':'1:30','高位下拉':'1:30','坐姿绳索划船':'1:30','单臂哑铃划船':'1:30','坐姿哑铃推举':'1:30',
+    '绳索夹胸':'1:00','绳索直臂下压':'1:00','哑铃侧平举':'1:00','俯身哑铃反向飞鸟':'1:00','面拉':'1:00','哑铃弯举':'1:00','绳索下压':'1:00',
+    '坐姿腿弯举':'1:00','山羊挺身':'1:00','站姿提踵':'1:00','健腹轮':'1:00',
+    '绳索卷腹':'0:45','负重卷腹':'0:45','悬垂举腿':'0:45','死虫':'0:45','侧平板':'0:45','Pallof 抗旋转推':'0:45','平板支撑':'0:45'
+  };
+  function decorate(){
+    var nodes = document.querySelectorAll('details.ex');
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      if(el.querySelector('b.rest')) continue;
+      var name = (el.getAttribute('data-key') || '').split('|')[1] || '';
+      var r = REST[name];
+      if(!r) continue;
+      var sEl = el.querySelector('.ex-name .s');
+      if(!sEl) continue;
+      var b = document.createElement('b');
+      b.className = 'rest';
+      b.textContent = '\u00a0\u00b7\u00a0\u4f11 ' + r;
+      b.style.cssText = 'font-weight:600;color:#c97400';
+      sEl.appendChild(b);
+    }
+  }
+  var orig = renderDays;
+  renderDays = function(){ orig.apply(null, arguments); decorate(); };
+  decorate();
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+
+(function(){
+  function sync(){
+    var btns = [].slice.call(document.querySelectorAll('#tabs button'));
+    var cur = null;
+    btns.forEach(function(b){
+      var el = document.getElementById(b.dataset.target);
+      if(el && el.getBoundingClientRect().top <= 96) cur = b;
+    });
+    btns.forEach(function(b){ b.classList.toggle('active', b === cur); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  document.addEventListener('click', function(){ setTimeout(sync, 60); }, true);
+  setInterval(sync, 900);
+})();
+</script>
+</body>
+</html>
